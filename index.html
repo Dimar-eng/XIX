@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ma bien-aimée</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuentes clásicas y caligráficas de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        /* Configuración de fuentes personalizadas */
+        .font-royal-title {
+            font-family: 'Cinzel Decorative', serif;
+        }
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+        .font-parchment {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Fondo ambiental oscuro y cálido (luz de velas) */
+        body {
+            background-color: #16100c;
+            background-image: 
+                radial-gradient(circle at 50% 40%, rgba(92, 58, 33, 0.35) 0%, rgba(22, 16, 12, 0.95) 85%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 2px, transparent 2px, transparent 8px);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #2c1e16;
+        }
+
+        /* Textura y bordes del pergamino antiguo */
+        .parchment-sheet {
+            background-color: #f4e4bc;
+            background-image: 
+                /* Viñeta envejecida en los bordes */
+                radial-gradient(ellipse at center, rgba(244, 228, 188, 0.1) 45%, rgba(184, 146, 94, 0.45) 85%, rgba(112, 76, 38, 0.85) 100%),
+                /* Manchas sutiles de antigüedad */
+                radial-gradient(circle at 15% 20%, rgba(160, 118, 66, 0.15) 0%, transparent 25%),
+                radial-gradient(circle at 85% 75%, rgba(138, 96, 48, 0.18) 0%, transparent 30%),
+                radial-gradient(circle at 20% 85%, rgba(150, 108, 56, 0.12) 0%, transparent 20%),
+                /* Fibra del papel */
+                repeating-linear-gradient(0deg, rgba(139, 90, 43, 0.03) 0px, rgba(139, 90, 43, 0.03) 1px, transparent 1px, transparent 4px),
+                repeating-linear-gradient(90deg, rgba(139, 90, 43, 0.03) 0px, rgba(139, 90, 43, 0.03) 1px, transparent 1px, transparent 4px);
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.85),
+                0 0 25px rgba(212, 175, 55, 0.15),
+                inset 0 0 45px rgba(101, 67, 33, 0.55),
+                inset 0 0 12px rgba(62, 39, 18, 0.7);
+            border: 1px solid #9c7444;
+            position: relative;
+        }
+
+        /* Marco interior ornamentado */
+        .ornate-border {
+            border: 1px solid rgba(112, 76, 38, 0.45);
+            position: relative;
+        }
+        .ornate-border::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            right: 4px;
+            bottom: 4px;
+            border: 1px solid rgba(112, 76, 38, 0.25);
+            pointer-events: none;
+        }
+
+        /* Letra capital (Drop Cap) estilo manuscrito medieval/romántico */
+        .drop-cap::first-letter {
+            font-family: 'Cinzel Decorative', serif;
+            float: left;
+            font-size: 3.6rem;
+            line-height: 0.85;
+            padding-top: 4px;
+            padding-right: 10px;
+            padding-left: 2px;
+            color: #7c1d1d;
+            text-shadow: 1px 1px 0px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Sello de Lacre Real */
+        .wax-seal {
+            background: radial-gradient(circle at 35% 35%, #a82424 0%, #7a1212 65%, #4a0707 100%);
+            box-shadow: 
+                0 10px 25px rgba(0, 0, 0, 0.7),
+                inset 0 3px 6px rgba(255, 160, 160, 0.35),
+                inset 0 -4px 8px rgba(30, 0, 0, 0.8),
+                0 0 0 4px #690e0e,
+                0 0 0 6px rgba(138, 22, 22, 0.6);
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.35s ease;
+        }
+        .wax-seal:hover {
+            transform: scale(1.06);
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.85),
+                0 0 25px rgba(212, 175, 55, 0.45),
+                inset 0 3px 6px rgba(255, 160, 160, 0.45),
+                inset 0 -4px 8px rgba(30, 0, 0, 0.8),
+                0 0 0 4px #7a1212,
+                0 0 0 6px rgba(212, 175, 55, 0.4);
+        }
+        .wax-seal:active {
+            transform: scale(0.96);
+        }
+
+        /* Animación de despliegue del pergamino */
+        @keyframes unrollLetter {
+            0% {
+                opacity: 0;
+                transform: translateY(25px) scale(0.97);
+                filter: blur(2px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+        .animate-unroll {
+            animation: unrollLetter 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Resplandor sutil de vela */
+        @keyframes candleFlicker {
+            0%, 100% { opacity: 0.85; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+        .candle-glow {
+            animation: candleFlicker 4s infinite ease-in-out;
+        }
+
+        /* Estilización de barra de desplazamiento */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #16100c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6b4c2a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8c6438;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 sm:p-8 relative selection:bg-amber-800/30 selection:text-amber-950">
+
+    <!-- Lienzo para partículas flotantes (polvo dorado / chispas de vela) -->
+    <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- PANTALLA INICIAL: SOBRE CERRADO CON SELLO DE LACRE REAL -->
+    <div id="sealedEnvelopeView" class="z-10 flex flex-col items-center justify-center text-center max-w-md w-full my-auto py-12 px-4 transition-all duration-700">
+        <!-- Ornamento superior -->
+        <div class="mb-6 text-amber-400/70 candle-glow">
+            <svg class="w-12 h-12 mx-auto" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+            </svg>
+        </div>
+
+        <p class="font-royal-title text-xs sm:text-sm tracking-[0.25em] text-amber-300/80 uppercase mb-2">
+            Correspondencia Real
+        </p>
+        <h1 class="font-script text-4xl sm:text-5xl text-amber-100 mb-8 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+            Para ti, Chiquita Hermosa
+        </h1>
+
+        <!-- Sobre estilizado con sello -->
+        <div class="relative w-full max-w-sm bg-[#2b1d14] border border-amber-800/60 rounded-xl p-8 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.9)] flex flex-col items-center">
+            <!-- Líneas decorativas de solapa de sobre -->
+            <div class="absolute inset-0 rounded-xl overflow-hidden pointer-events-none opacity-30">
+                <svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
+                    <path d="M0,0 L50,55 L100,0" fill="none" stroke="#d4af37" stroke-width="0.5"/>
+                    <path d="M0,100 L40,48 M100,100 L60,48" fill="none" stroke="#d4af37" stroke-width="0.4"/>
+                </svg>
+            </div>
+
+            <p class="font-parchment italic text-amber-200/75 text-base sm:text-lg mb-6 z-10">
+                «Con motivo de tus diecinueve primaveras»
+            </p>
+
+            <!-- Botón Sello de Lacre -->
+            <button id="openSealBtn" aria-label="Romper el sello de lacre y leer la carta" class="wax-seal w-24 h-24 sm:w-28 sm:h-28 rounded-full flex flex-col items-center justify-center cursor-pointer z-10 group relative">
+                <div class="w-20 h-20 sm:w-22 sm:h-22 rounded-full border border-red-300/30 flex flex-col items-center justify-center">
+                    <span class="font-royal-title text-amber-200/95 text-2xl sm:text-3xl font-bold tracking-wider drop-shadow">XIX</span>
+                    <span class="font-parchment text-[10px] uppercase tracking-[0.2em] text-amber-200/80 mt-0.5">Abrir</span>
+                </div>
+            </button>
+
+            <p class="font-parchment text-xs text-amber-400/60 tracking-widest uppercase mt-6 z-10">
+                Toca el sello real para desplegar el pergamino
+            </p>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL DEL PERGAMINO ANTIGUO -->
+    <main id="parchmentContainer" class="hidden z-10 w-full max-w-3xl my-8 sm:my-12">
+        <article class="parchment-sheet rounded-lg sm:rounded-xl p-5 sm:p-10 md:p-14 transition-all">
+            <div class="ornate-border rounded-md p-5 sm:p-9 md:p-12">
+                
+                <!-- Esquinas ornamentales SVG -->
+                <svg class="w-8 h-8 text-[#704c26]/60 absolute top-2 left-2 pointer-events-none" viewBox="0 0 32 32" fill="currentColor">
+                    <path d="M2 2h14v2H4v12H2V2zm5 5h7v1.5H8.5V14H7V7z"/>
+                </svg>
+                <svg class="w-8 h-8 text-[#704c26]/60 absolute top-2 right-2 pointer-events-none transform rotate-90" viewBox="0 0 32 32" fill="currentColor">
+                    <path d="M2 2h14v2H4v12H2V2zm5 5h7v1.5H8.5V14H7V7z"/>
+                </svg>
+                <svg class="w-8 h-8 text-[#704c26]/60 absolute bottom-2 left-2 pointer-events-none transform -rotate-90" viewBox="0 0 32 32" fill="currentColor">
+                    <path d="M2 2h14v2H4v12H2V2zm5 5h7v1.5H8.5V14H7V7z"/>
+                </svg>
+                <svg class="w-8 h-8 text-[#704c26]/60 absolute bottom-2 right-2 pointer-events-none transform rotate-180" viewBox="0 0 32 32" fill="currentColor">
+                    <path d="M2 2h14v2H4v12H2V2zm5 5h7v1.5H8.5V14H7V7z"/>
+                </svg>
+
+                <!-- Encabezado de época -->
+                <header class="text-center mb-8 sm:mb-10">
+                    <!-- Corona decorativa -->
+                    <div class="flex justify-center mb-3 text-[#7c1d1d]">
+                        <svg class="w-9 h-9 sm:w-10 sm:h-10" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                        </svg>
+                    </div>
+                    
+                    <p class="font-royal-title text-xs sm:text-sm tracking-[0.25em] text-[#6e4720] uppercase">
+                        En la celebración de tus XIX Primaveras
+                    </p>
+                    
+                    <h2 class="font-script text-4xl sm:text-5xl md:text-6xl text-[#4a1810] mt-2 mb-4">
+                        Para mi Chiquita Hermosa
+                    </h2>
+
+                    <!-- Divisor caligráfico -->
+                    <div class="flex items-center justify-center gap-3 text-[#704c26]/70">
+                        <span class="h-[1px] w-16 sm:w-24 bg-gradient-to-r from-transparent to-[#704c26]"></span>
+                        <span class="text-sm">❖</span>
+                        <span class="h-[1px] w-16 sm:w-24 bg-gradient-to-l from-transparent to-[#704c26]"></span>
+                    </div>
+                </header>
+
+                <!-- Cuerpo de la Carta -->
+                <section id="letterBodyContent" class="font-parchment text-lg sm:text-xl md:text-[22px] leading-relaxed sm:leading-[1.85] text-[#2b1a10] space-y-6 text-justify">
+                    
+                    <p class="drop-cap">
+                        En este día en que el calendario corona tus diecinueve primaveras, elevo primero mi más sincera gratitud al cielo por haber trazado el sendero que cruzó mi destino con el tuyo, y a la vida por concederme el privilegio de seguir descubriendo, página a página, la dulzura que habita en tu alma.
+                    </p>
+
+                    <!-- Cita destacada estilo manuscrito romántico -->
+                    <blockquote class="my-7 px-5 sm:px-8 py-4 border-l-2 border-r-2 border-[#7c1d1d]/50 bg-[#e8d29c]/45 rounded-sm italic text-[#421c12] text-center shadow-inner">
+                        «Pues aun cuando las estaciones se tornaron sombrías y el viento sopló con aspereza en estos últimos meses, tu presencia fue la luz que volvió grato el camino y el refugio donde el corazón halló sosiego.»
+                    </blockquote>
+
+                    <p>
+                        Pequeña soberana de mi afecto, hoy celebras diecinueve años de existencia y faltan vocablos en el idioma para abarcar la magnitud de lo que te quiero. No eres solo hermosa a los ojos, como quien contempla una obra digna de los más altos salones de la corte; posees una inteligencia lúcida, una gracia natural que ilumina cualquier estancia y un ingenio chispeante capaz de arrancar una sonrisa incluso en las horas más graves.
+                    </p>
+
+                    <p>
+                        Que este nuevo año de vida te encuentre rodeada de ventura, serenidad y dicha, como corresponde a una dama tan singular y maravillosa. Hoy y siempre, mi admiración y mi cariño te rinden tributo.
+                    </p>
+
+                </section>
+
+                <!-- Firma y Ornamento -->
+                <div class="mt-10 mb-8 flex flex-col items-end pr-2 sm:pr-6">
+                    <p class="font-parchment italic text-lg sm:text-xl text-[#4a2e16]">
+                        Con todo mi afecto y admiración,
+                    </p>
+                    <p class="font-script text-3xl sm:text-4xl text-[#7c1d1d] mt-1">
+                        Tu admirador secreto
+                    </p>
+                </div>
+
+                <!-- Separador Ornamental antes de la Posdata -->
+                <div class="my-8 flex items-center justify-center gap-4 text-[#704c26]/70">
+                    <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#704c26]/50 to-[#704c26]/70"></span>
+                    <svg class="w-5 h-5 text-[#7c1d1d]/80" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#704c26]/50 to-[#704c26]/70"></span>
+                </div>
+
+                <!-- Posdata Poética -->
+                <footer class="font-parchment text-base sm:text-lg md:text-[19px] leading-relaxed text-[#382214] bg-[#ebd7a7]/50 p-5 sm:p-6 rounded border border-[#9c7444]/40">
+                    <p class="text-justify">
+                        <strong class="font-royal-title text-[#7c1d1d] tracking-wider text-sm sm:text-base mr-1"></strong>
+                        Si el tiempo se atreviera a medir la grandeza de tu reino, hallaría que cada risa tuya es un decreto de alegría y cada instante a tu lado, una corona de privilegio. Que jamás te falte el abrigo de los buenos augurios, chiquita hermosa; este humilde servidor de tu afecto celebra tu existencia hoy y en cada amanecer por venir.
+                    </p>
+
+                    <!-- Mini sello de cera al pie del documento -->
+                    <div class="mt-6 flex justify-center">
+                        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-[#9e1b1b] to-[#5c0b0b] border border-amber-300/40 shadow-md flex items-center justify-center text-amber-200/90 font-royal-title text-xs font-bold select-none" title="Sello Real XIX">
+                            XIX
+                        </div>
+                    </div>
+                </footer>
+
+            </div>
+        </article>
+
+        <!-- Botón discreto inferior para volver a cerrar la carta -->
+        <div class="text-center mt-6">
+            <button id="resealBtn" class="font-parchment text-sm text-amber-300/60 hover:text-amber-200 transition-colors underline underline-offset-4 cursor-pointer">
+                Volver a sellar el pergamino
+            </button>
+        </div>
+    </main>
+
+    <script>
+        /**
+         * Lógica de interacción y efectos visuales de partículas
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Referencias del DOM
+            const sealedView = document.getElementById('sealedEnvelopeView');
+            const parchmentContainer = document.getElementById('parchmentContainer');
+            const openSealBtn = document.getElementById('openSealBtn');
+            const resealBtn = document.getElementById('resealBtn');
+
+            // Botón para romper el sello y abrir la carta
+            openSealBtn.addEventListener('click', () => {
+                // Efecto de desvanecimiento del sobre
+                sealedView.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+
+                setTimeout(() => {
+                    sealedView.classList.add('hidden');
+                    parchmentContainer.classList.remove('hidden');
+                    parchmentContainer.classList.add('animate-unroll');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 450);
+            });
+
+            // Botón para volver a cerrar la carta
+            resealBtn.addEventListener('click', () => {
+                parchmentContainer.classList.add('hidden');
+                parchmentContainer.classList.remove('animate-unroll');
+                
+                sealedView.classList.remove('hidden');
+                setTimeout(() => {
+                    sealedView.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+                }, 50);
+            });
+
+            /**
+             * Sistema de partículas ambientales (destellos cálidos de vela en el aire)
+             */
+            const canvas = document.getElementById('ambientCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            class EmberParticle {
+                constructor() {
+                    this.reset();
+                }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2.2 + 0.6;
+                    this.speedY = -(Math.random() * 0.35 + 0.1);
+                    this.speedX = (Math.random() - 0.5) * 0.25;
+                    this.alpha = Math.random() * 0.5 + 0.1;
+                    this.fadeSpeed = Math.random() * 0.004 + 0.001;
+                    this.growing = Math.random() > 0.5;
+                }
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX;
+
+                    if (this.growing) {
+                        this.alpha += this.fadeSpeed;
+                        if (this.alpha >= 0.65) this.growing = false;
+                    } else {
+                        this.alpha -= this.fadeSpeed;
+                        if (this.alpha <= 0.05) this.growing = true;
+                    }
+
+                    if (this.y < -10 || this.x < -10 || this.x > canvas.width + 10) {
+                        this.reset();
+                        this.y = canvas.height + 10;
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(245, 198, 105, ${this.alpha})`;
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = 'rgba(212, 175, 55, 0.6)';
+                    ctx.fill();
+                }
+            }
+
+            function initParticles() {
+                resizeCanvas();
+                particles = [];
+                const count = Math.min(45, Math.floor(window.innerWidth / 25));
+                for (let i = 0; i < count; i++) {
+                    particles.push(new EmberParticle());
+                }
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const p of particles) {
+                    p.update();
+                    p.draw();
+                }
+                requestAnimationFrame(animateParticles);
+            }
+
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+            });
+
+            initParticles();
+            animateParticles();
+        });
+    </script>
+</body>
+</html>
